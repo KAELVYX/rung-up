@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rung Up</title>
+<meta name="description" content="Rung Up reads a photo of a receipt in your browser and turns every line back into the thing you bought.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8fe0c8">
+<meta property="og:title" content="Rung Up. Where did it all go?">
+<meta property="og:description" content="Photograph a receipt. An AI in your browser reads every line and rings it all back up.">
+<meta property="og:image" content="https://kaelvyx.github.io/rung-up/img/share.jpg">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="hero">
+<main>
+<section class="stage" id="stage" aria-label="The checkout">
+  <h1 class="shout" id="shout"><span>Where did</span> <span>it all go?</span></h1>
+  <div class="sum" id="sum" aria-live="polite"><strong id="sumTotal"></strong><p id="sumWhere"></p><p class="gist" id="sumGist"></p></div>
+  <canvas id="shop" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a href="#stage" class="mark" id="home">Rung Up</a>
+    <button class="beeps" id="beeps" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="horn" d="M4 9.5v5h3.4L12.5 19V5L7.4 9.5Z"/><path class="wave" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mute" d="m16 9.6 4.8 4.8m0-4.8L16 14.4"/></svg><span>Beeps off</span></button>
+  </header>
+
+  <div class="start" id="start">
+    <p>Take a photo of a receipt. It reads every line and rings your shopping back up.</p>
+    <div class="go"><button class="big orange" id="sample">Read this one</button><button class="big plain" id="open">Use your own</button></div>
+    <small>It's read on your device. The photo isn't uploaded.</small>
+  </div>
+
+  <button class="big plain skip" id="skip">Skip to the end</button>
+  <p class="trouble" id="trouble" role="alert"></p>
+
+  <ol class="sr" id="labels"></ol>
+  <div class="next" id="next"><button class="big orange" id="again">Read another</button><button class="big ghost" id="lines">See every line</button></div>
+  <div class="slip" id="slip" role="status"><canvas id="slipPic"></canvas><p id="slipText"></p></div>
+  <p class="drop">Drop it on the belt</p>
+</section>
+
+<dialog class="till-roll" id="roll" aria-labelledby="rollShop">
+  <div class="paper">
+    <header><h2 id="rollShop"></h2><p id="rollDate"></p></header>
+    <ol id="rollLines"></ol>
+    <p class="total"><span>Total</span><b id="rollTotal"></b></p>
+    <p class="adds" id="rollAdds"></p>
+  </div>
+  <div class="tools"><button class="big orange" id="copy">Copy for a spreadsheet</button><button class="big plain" id="shut">Close</button></div>
+</dialog>
+
+<section class="proof" id="proof">
+  <div class="printer" id="printer"><div class="strip"><h2>Tested on real receipts</h2><ol id="proofLines"></ol><p id="proofNote"></p></div></div>
+  <div class="slips"><h2>Where it slips</h2><p>These are real mistakes from the test. Each strip is cut from the receipt it misread.</p><ol id="wrong"></ol></div>
+</section>
+
+<section class="inside">
+  <h2>Two halves</h2>
+  <div class="half"><h3>The eyes are borrowed</h3><p>Finding and reading the print is done by PP-OCR, an open model that anyone can use. The code that runs it here, from the photo's pixels to the finished letters, was written for this page.</p></div>
+  <div class="half"><h3>The sense is its own</h3><p id="ownModel">Print alone doesn't tell you what was bought. A second, much smaller network was trained from nothing for this project. It knows a price from a phone number, and that BNLS CHKN BRST is meat.</p></div>
+</section>
+
+<footer>
+  <p>Harbour Lane Market and its receipt are made up. The test receipts are from the public SROIE set.</p>
+  <p>Built by Sarim Imran. <a href="https://github.com/KAELVYX/rung-up">See the code</a></p>
+</footer>
+</main>
+<input type="file" id="file" accept="image/*" hidden>
+<script type="module" src="main.js"></script>
+</body>
+</html>
